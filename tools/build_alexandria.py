@@ -18,7 +18,7 @@ BLURB = {'plato': 'Ancient philosophy: Plato, Aristotle, the Stoics, the Platoni
          'pantheon': 'Homer and Virgil, the dramatists, historians, orators and sciences of Greece and Rome.', 'egyptian': 'The Book of the Dead, hymns, tales and the Greek writers on Egypt.',
          'crescent': 'Babylon, Persia, Arabia and the Bible: Gilgamesh, the Shahnameh, the Qur’an, the King James Bible.', 'eastern': 'The Vedas, Upanishads and Mahabharata, the Buddhist canon, the Tao Te Ching.',
          'northern': 'The Eddas and sagas, Beowulf, Arthur, Dante and the medieval mystics.', 'africa': 'Folk tales of the continent, Augustine, Equiano, Plaatje and the travellers.',
-         'americas': 'The Popol Vuh, the Conquest, and the sacred stories of the first nations.', 'liberty': 'American history: the founding documents, presidents, explorers and reformers.'}
+         'americas': 'The Popol Vuh, the myths of Mexico and Peru, the Conquest, and the Inuit.', 'liberty': 'American history: the Native nations, the founding documents, presidents, explorers and reformers.'}
 
 SHIM = r'''<style>#hv-onboard{display:none!important}</style><script>/* Library of Alexandria: keep this Scroll's saved data apart from the others, and add the way back */
 (function(){var P='alx:%ID%:';try{var ls=window.localStorage,keys=function(){var o=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf(P)===0)o.push(k.slice(P.length));}return o;};

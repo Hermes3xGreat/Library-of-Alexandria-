@@ -60,12 +60,12 @@
   "max": 800
  },
  "cherokee-myths": {
-  "scroll": "americas",
+  "scroll": "liberty",
   "pg": "45634",
   "max": 800
  },
  "cherokee-sacred-formulas": {
-  "scroll": "americas",
+  "scroll": "liberty",
   "pg": "24788",
   "max": 800
  },
@@ -128,7 +128,7 @@
   "max": 800
  },
  "hopi-unwritten-literature": {
-  "scroll": "americas",
+  "scroll": "liberty",
   "pg": "15888",
   "max": 800
  },
@@ -138,7 +138,7 @@
   "max": 800
  },
  "lenape-walam-olum": {
-  "scroll": "americas",
+  "scroll": "liberty",
   "pg": "46422",
   "max": 800
  },
@@ -162,7 +162,7 @@
   "aspect": 3.0
  },
  "midewiwin": {
-  "scroll": "americas",
+  "scroll": "liberty",
   "pg": "19368",
   "max": 800
  },
@@ -176,7 +176,7 @@
   "max": 800
  },
  "navaho-legends": {
-  "scroll": "americas",
+  "scroll": "liberty",
   "pg": "60165",
   "max": 800
  },
@@ -294,7 +294,7 @@
   "max": 800
  },
  "zuni-folk-tales": {
-  "scroll": "americas",
+  "scroll": "liberty",
   "pg": "54682",
   "max": 800
  }
