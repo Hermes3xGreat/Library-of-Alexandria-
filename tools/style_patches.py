@@ -49,7 +49,7 @@ COLS_BLOCK = (
     'body.hv-lib3 #grid .hv-author-chip:not(.hv-chip-plato) .pc-text{position:static!important;display:block!important;padding:0!important;margin:0!important;'
     'width:100%!important;min-width:0!important}'
     'body.hv-lib3 #grid .hv-author-chip:not(.hv-chip-plato) .hv-chip-name{display:block!important;font-size:.7rem!important;line-height:1.22!important;'
-    'white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;margin:0!important;'
+    'white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;hyphens:auto!important;margin:0!important;'
     'letter-spacing:.02em!important;padding:0 2px!important}'
     'body.hv-lib3 #grid>.period-group-header :is(.pgh-line,.pgh-busts,.pgh-count){display:none!important}'
     'body.hv-lib3 #grid>.period-group-header:has(+ .hv-chip-plato){display:none!important}'

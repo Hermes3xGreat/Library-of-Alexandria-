@@ -1,15 +1,15 @@
 {
  "id": "crescent",
  "name": "Crescent Scroll",
- "version": "0.7",
+ "version": "0.8",
  "books": "books",
  "data": null,
  "web_extras": "web",
  "android": {
   "package": "com.crescentscroll.app",
   "label": "Crescent Scroll",
-  "versionCode": 7,
-  "versionName": "0.7",
+  "versionCode": 8,
+  "versionName": "0.8",
   "alias": "crescentscroll"
  },
  "text": {
@@ -53,5 +53,9 @@
  "icon_color": "#5b3577",
  "glyph": "✷",
  "initials": "CS",
- "mark_width": 1.1
+ "mark_width": 1.1,
+ "style": [
+  "title-list",
+  "three-columns"
+ ]
 }

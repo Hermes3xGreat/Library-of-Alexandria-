@@ -1,15 +1,15 @@
 {
  "id": "northern",
  "name": "Northern Scroll",
- "version": "1.1",
+ "version": "1.2",
  "books": "books",
  "data": null,
  "web_extras": "web",
  "android": {
   "package": "com.northernscroll.app",
   "label": "Northern Scroll",
-  "versionCode": 11,
-  "versionName": "1.1",
+  "versionCode": 12,
+  "versionName": "1.2",
   "alias": "northernscroll"
  },
  "text": {
@@ -53,5 +53,9 @@
  "icon_color": "#2d5a35",
  "glyph": "ᛞ",
  "initials": "NS",
- "mark_width": 1.1
+ "mark_width": 1.1,
+ "style": [
+  "title-list",
+  "three-columns"
+ ]
 }
