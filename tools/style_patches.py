@@ -63,7 +63,9 @@ COLS_BLOCK = (
 
 GLYPHS = ("bow:'<path d=\"M7 3c6 4 6 14 0 18\"/><path d=\"M7 3v18\"/><path d=\"M3 12h17M17 9l3 3-3 3\"/>',"
           "compass:'<circle cx=\"12\" cy=\"4.2\" r=\"1.7\"/><path d=\"M11.2 5.8 6 21M12.8 5.8 18 21M8 15.5h8\"/>',"
-          "lectern:'<path d=\"M5 9.5 19 6v3.5L5 13z\"/><path d=\"M12 11.3V20M8 20h8\"/>',")
+          "lectern:'<path d=\"M5 9.5 19 6v3.5L5 13z\"/><path d=\"M12 11.3V20M8 20h8\"/>',"
+          "torii:'<path d=\"M2.5 5.5c6 1.3 13 1.3 19 0\"/><path d=\"M4.5 9.5h15\"/><path d=\"M7 6.8V21M17 6.8V21M12 9.5V6.9\"/>',"
+          "hanok:'<path d=\"M2 10.5c4 .3 6.5-3 10-6.5 3.5 3.5 6 6.8 10 6.5\"/><path d=\"M5 10.5V20h14v-9.5\"/><path d=\"M10 20v-5h4v5\"/>',")
 
 
 def apply(html, styles):
