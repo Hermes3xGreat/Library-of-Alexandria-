@@ -30,6 +30,12 @@ One engine (`engine/shell.html`), one folder per Scroll (`scrolls/<id>/`), one c
 | `goetia_seals.py` | Cuts the 72 seals of the Goetia out of the plates and sets each under its spirit. |
 | `find_covers.py`, `covers.py` | Museum (CC0) cover images for authors and works. |
 
+## Library styles (`style_patches.py`)
+Turn on per Scroll in `scroll.json` with `"style": ["title-list", "three-columns"]` (the Plato Scroll 5.26 library look):
+- `title-list` — an author's page lists only the titles of the works.
+- `three-columns` — three columns of simple author tiles (picture and name), slim shelf headings, five authors then a "+N" tile per long shelf.
+Also adds the `bow`, `compass` and `lectern` shelf icons to the engine. On in: Eastern.
+
 ## Add-ons (`engine/addons`)
 - `single-work.js` — an author with one work opens that work at once.
 - `open-links-directly.js` — a link straight to a work skips the tap-to-start screen.

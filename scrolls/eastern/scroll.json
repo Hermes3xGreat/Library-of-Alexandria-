@@ -1,15 +1,15 @@
 {
  "id": "eastern",
  "name": "Eastern Scroll",
- "version": "1.7",
+ "version": "1.8",
  "books": "books",
  "data": null,
  "web_extras": "web",
  "android": {
   "package": "com.easternscroll.app",
   "label": "Eastern Scroll",
-  "versionCode": 8,
-  "versionName": "1.7",
+  "versionCode": 9,
+  "versionName": "1.8",
   "keystore": "",
   "alias": "easternscroll"
  },
@@ -54,5 +54,9 @@
  "icon_color": "#9e2f23",
  "glyph": "東",
  "initials": "ES",
- "mark_width": 1.1
+ "mark_width": 1.1,
+ "style": [
+  "title-list",
+  "three-columns"
+ ]
 }

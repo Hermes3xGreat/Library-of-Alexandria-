@@ -64,7 +64,11 @@ def render(cfg):
             if os.path.exists(p):
                 return open(p, encoding='utf-8').read()
         sys.exit(f'no slot file for {m.group(1)}')
-    return addons(cfg, SLOT_RE.sub(slot, html))
+    html = addons(cfg, SLOT_RE.sub(slot, html))
+    if cfg.get('style'):
+        import style_patches
+        html = style_patches.apply(html, cfg['style'])
+    return html
 
 
 def asset_files(cfg, books_override=None):
