@@ -1,15 +1,15 @@
 {
  "id": "liberty",
  "name": "Liberty Scroll",
- "version": "1.0",
+ "version": "1.1",
  "books": "books",
  "data": null,
  "web_extras": "web",
  "android": {
   "package": "com.libertyscroll.app",
   "label": "Liberty Scroll",
-  "versionCode": 10,
-  "versionName": "1.0",
+  "versionCode": 11,
+  "versionName": "1.1",
   "alias": "libertyscroll"
  },
  "text": {
@@ -53,5 +53,9 @@
  "icon_color": "#2a4170",
  "glyph": "★",
  "initials": "LS",
- "mark_width": 1.1
+ "mark_width": 1.1,
+ "style": [
+  "title-list",
+  "three-columns"
+ ]
 }
