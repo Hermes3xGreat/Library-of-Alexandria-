@@ -1,15 +1,15 @@
 {
   "id": "eastern",
   "name": "Eastern Scroll",
-  "version": "1.9",
+  "version": "2.0",
   "books": "books",
   "data": null,
   "web_extras": "web",
   "android": {
     "package": "com.easternscroll.app",
     "label": "Eastern Scroll",
-    "versionCode": 10,
-    "versionName": "1.9",
+    "versionCode": 11,
+    "versionName": "2.0",
     "keystore": "",
     "alias": "easternscroll"
   },
@@ -17,9 +17,9 @@
     "build_comment": "{{name}} {{version}} · 2026-12-07 · built on the shared Scroll engine",
     "webgl_probe": "",
     "subtitle": "A Library of the East",
-    "description": "the East: the Vedas and Upanishads, the Sanskrit epics, the Pali Canon, Laozi, Sun Tzu, the Avesta and more.",
-    "description_2": "the East: the Vedas and Upanishads, the Sanskrit epics, the Pali Canon, Laozi, Sun Tzu, the Avesta and more.",
-    "description_3": "the East: the Vedas and Upanishads, the Sanskrit epics, the Pali Canon, Laozi, Sun Tzu, the Avesta and more.\"><meta name=\"theme-color\" content=\"#9e2f23",
+    "description": "the East: the Vedas and Upanishads, the Sanskrit epics, the Pali Canon, Confucius and Mencius, Laozi, Sun Tzu, the Avesta and more.",
+    "description_2": "the East: the Vedas and Upanishads, the Sanskrit epics, the Pali Canon, Confucius and Mencius, Laozi, Sun Tzu, the Avesta and more.",
+    "description_3": "the East: the Vedas and Upanishads, the Sanskrit epics, the Pali Canon, Confucius and Mencius, Laozi, Sun Tzu, the Avesta and more.\"><meta name=\"theme-color\" content=\"#9e2f23",
     "favicon": {
       "file": "text/favicon.txt"
     },

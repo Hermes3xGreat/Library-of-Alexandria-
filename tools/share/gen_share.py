@@ -146,6 +146,8 @@ for sid, info in S.items():
     lib.append('</section>')
     p = f'{OUT}/scrolls/{sid}/index.html'
     s = open(p, encoding='utf-8').read()
+    if 'sc-shelves' in s:
+        sitemap += [f'{BASE}/scrolls/{sid}/']; print(sid, len(books), 'pages'); continue
     s = re.sub(r'<section class="sc-lib">.*?</section>', '', s, flags=re.S)
     s = s.replace('<p class="sc-note"><a href="/scrolls/">All the Scrolls</a>', ''.join(lib) + '<p class="sc-note"><a href="/scrolls/">All the Scrolls</a>', 1)
     if '.sc-lib h3' not in s:
