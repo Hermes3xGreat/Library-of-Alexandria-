@@ -36,9 +36,14 @@ html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#222}
      background:radial-gradient(circle at 35% 30%,#f6e3a0,#c9a24a 55%,#8f6b22);border:4px solid #f1dc98;box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 0 0 10px rgba(120,84,20,.35);
      display:flex;align-items:center;justify-content:center;text-align:center}
 #medal span{font:700 34px/1.15 Cinzel,serif;color:#5a3e0e;padding:0 34px;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+#scroll{position:absolute;right:66px;top:22px;width:336px;height:600px}
+#scroll svg{position:absolute;left:0;top:0;width:336px;height:110px}
+#scroll img{position:absolute;left:0;top:46px;width:336px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
+#scroll .nm{position:absolute;left:59px;width:220px;top:165px;height:61px;display:flex;align-items:center;justify-content:center;text-align:center;
+     font:700 34px/1.05 Cinzel,serif;color:#3b2a12;letter-spacing:.02em}
 </style></head><body><div id="c"><div id="bg"></div><div id="tint"></div>
 <div id="txt"><div id="brand"><img id="icon"><span id="sname"></span></div><div id="gr"></div><h1 id="t"></h1><div id="rule"></div><div id="a"></div><div id="tr"></div></div>
-<div id="foot"></div><div id="pic"></div><div id="medal"><span></span></div></div></body></html>'''
+<div id="foot"></div><div id="pic"></div><div id="medal"><span></span></div><div id="scroll"><svg viewBox="0 0 336 110"><path d="M26 86 L168 4 L310 86" fill="none" stroke="#5e4220" stroke-width="2.4"/><circle cx="168" cy="5" r="4" fill="#5e4220"/></svg><img src="SCROLLSRC"><div class="nm"></div></div></div></body></html>'''
 
 SET = '''([d,bg,icon])=>{
  const $=s=>document.querySelector(s);
@@ -50,8 +55,10 @@ SET = '''([d,bg,icon])=>{
  while((t.scrollHeight>230||t.scrollWidth>640)&&fs>34){fs-=2;t.style.fontSize=fs+'px'}
  $('#a').textContent=d.author; $('#tr').textContent=d.tr||''; $('#tr').style.display=d.tr?'':'none';
  $('#foot').textContent='Read free · plato-scroll.com/scrolls/'+d.sid;
- if(d.cover){$('#pic').style.display='';$('#pic').style.backgroundImage=`url(${d.cover})`;$('#medal').style.display='none'}
- else{$('#pic').style.display='none';$('#medal').style.display='';$('#medal span').textContent=d.author}
+ $('#medal').style.display='none';
+ if(d.cover){$('#pic').style.display='';$('#pic').style.backgroundImage=`url(${d.cover})`;$('#scroll').style.display='none'}
+ else{$('#pic').style.display='none';$('#scroll').style.display='';const n=$('#scroll .nm');n.textContent=d.author.replace(/^The /,'').toUpperCase();let f=34;n.style.fontSize=f+'px';
+  while((n.scrollHeight>61||n.scrollWidth>220)&&f>16){f-=1;n.style.fontSize=f+'px'}}
  return document.fonts.ready.then(()=>true)}'''
 
 
@@ -65,7 +72,8 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
         pg = await b.new_page(viewport={'width': 1200, 'height': 630})
-        await pg.set_content(TPL); await pg.wait_for_timeout(2500)
+        import base64 as _b64
+        await pg.set_content(TPL.replace('SCROLLSRC','data:image/png;base64,'+_b64.b64encode(open(f'{S}/scroll_blank.png','rb').read()).decode())); await pg.wait_for_timeout(2500)
         n = 0
         for sid in NAMES:
             data = json.load(open(f'{S}/{sid}/data.json'))
