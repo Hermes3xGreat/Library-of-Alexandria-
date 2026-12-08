@@ -102,7 +102,7 @@ for sid, info in S.items():
         if b['blurb']: body.append(f'<p class="sw-blurb">{esc(b["blurb"])}</p>')
         if b.get('pair'): body.append(f'<p class="sc-note">With the {esc(b["pair"])} text beside the English.</p>')
         body.append(f'<div class="btnrow"><a class="btn" href="{reader}#/read/{key}">Read in {esc(name)} →</a>'
-                    f'<a class="btn sec" href="/scrolls/{sid}/#get">Get the app</a></div>')
+                    f'{install_menu(sid)}</div>')
         if ex:
             body.append('<h2>From the opening</h2><div class="sw-ex">' + ''.join('<p>' + x.replace('\n', '<br>') + '</p>' for x in ex) + '</div>')
             body.append(f'<p class="sc-note"><a href="{reader}#/read/{key}">Continue reading →</a></p>')
@@ -120,7 +120,7 @@ for sid, info in S.items():
               'potentialAction': {'@type': 'ReadAction', 'target': f'{BASE}{reader}#/read/{key}'}}
         if b['translator'] and tr.startswith('translated by'): ld['translator'] = {'@type': 'Person', 'name': re.sub(r'\s*\(.*', '', b['translator'])}
         if b['gr'] and b['gr'] != b['en']: ld['alternateName'] = b['gr']
-        t = page(url, title, desc_full, img, ''.join(body))
+        t = page(url, title, desc_full, img, ''.join(body), sid=sid)
         t = t.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="book">')
         k = t.find('</head>')
         t = t[:k] + PAGE_CSS + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>' + t[k:]
