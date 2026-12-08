@@ -1,15 +1,15 @@
 {
   "id": "eastern",
   "name": "Eastern Scroll",
-  "version": "2.0",
+  "version": "2.1",
   "books": "books",
   "data": null,
   "web_extras": "web",
   "android": {
     "package": "com.easternscroll.app",
     "label": "Eastern Scroll",
-    "versionCode": 11,
-    "versionName": "2.0",
+    "versionCode": 12,
+    "versionName": "2.1",
     "keystore": "",
     "alias": "easternscroll"
   },

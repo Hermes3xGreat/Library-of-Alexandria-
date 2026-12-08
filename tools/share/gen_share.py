@@ -85,7 +85,7 @@ for sid, info in S.items():
     for b in books:
         key = b['key']
         url = f'{BASE}/scrolls/{sid}/s/{key}/'
-        img = f'{BASE}/scrolls/{sid}/og/{key}.jpg'
+        img = f'{BASE}/scrolls/{sid}/og/{key}-2.jpg' if os.path.exists(f'{SITE}/www/scrolls/{sid}/og/{key}-2.jpg') else f'{BASE}/scrolls/{sid}/og/{key}.jpg'
         try: entries = load_book(f'{SITE}/www/scrolls/{sid}/read/books/{key}.js')
         except Exception as ex: print('  no book file', sid, key, ex); entries = []
         ex = excerpt(entries); heads, nh = toc(entries)

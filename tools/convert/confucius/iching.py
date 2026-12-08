@@ -24,6 +24,33 @@ def roman(n):
 WFIX = {'tbe': 'the', 'tlie': 'the', 'aud': 'and', 'bis': 'his', 'liis': 'his', 'Tlie': 'The', 'tbat': 'that', 'witb': 'with',
         'wbat': 'what', 'wben': 'when', 'tbis': 'this', 'bim': 'him', 'Wben': 'When', 'sub¬': 'sub-'}
 
+TRI = {'乾': ('111', 'Heaven'), '兌': ('110', 'Lake'), '離': ('101', 'Fire'), '震': ('100', 'Thunder'),
+       '巽': ('011', 'Wind'), '坎': ('010', 'Water'), '艮': ('001', 'Mountain'), '坤': ('000', 'Earth')}
+# King Wen order: (upper, lower)
+KW = ('乾乾 坤坤 坎震 艮坎 坎乾 乾坎 坤坎 坎坤 巽乾 乾兌 坤乾 乾坤 乾離 離乾 坤艮 震坤 兌震 艮巽 坤兌 巽坤 離震 艮離 艮坤 坤震 乾震 艮乾 艮震 兌巽 '
+      '坎坎 離離 兌艮 震巽 乾艮 震乾 離坤 坤離 巽離 離兌 坎艮 震坎 艮兌 巽震 兌乾 乾巽 兌坤 坤巽 兌坎 坎巽 兌離 離巽 震震 艮艮 巽艮 震兌 震離 離艮 巽巽 兌兌 巽坎 坎兌 巽兌 震艮 坎離 離坎').split()
+assert len(KW) == 64
+
+
+def figure(i):
+    up, lo = KW[i]
+    lines = TRI[lo][0] + TRI[up][0]          # bottom to top
+    bars = ''
+    for k, b in enumerate(reversed(lines)):  # draw from the top
+        y = 2 + k * 14
+        bars += (f'<rect x="0" y="{y}" width="76" height="8" rx="1.5"/>' if b == '1'
+                 else f'<rect x="0" y="{y}" width="32" height="8" rx="1.5"/><rect x="44" y="{y}" width="32" height="8" rx="1.5"/>')
+    svg = (f'<svg class="hx-fig" viewBox="0 0 76 84" width="76" height="84" role="img" aria-label="Hexagram {i + 1}" '
+           f'style="display:block;margin:6px auto 8px;fill:currentColor;opacity:.85">{bars}</svg>')
+    return svg, up, lo
+
+
+def fig_block(i, chinese=False):
+    svg, up, lo = figure(i)
+    cap = f'{up}上{lo}下' if chinese else f'{TRI[up][1]} over {TRI[lo][1]}'
+    return (f'<span style="display:block;text-align:center">{svg}'
+            f'<span style="display:block;font-size:.82em;letter-spacing:.08em;opacity:.7;margin-bottom:10px">{cap}</span></span>')
+
 
 def fix(t):
     t = re.sub(r"\s?(?:SECT\.?,?\s*[IVX1l]+\.?\s*)?THE [A-Za-z0-9’'/\\ .]{1,22} H\s?EXAGRAM\.?\s*[\dIJl]{0,3}\s?[JI]?\s", ' ', t)
@@ -190,11 +217,11 @@ for d in DROP:
 E, Z = [], []
 for i, h in enumerate(H):
     n = i + 1
-    E.append({'sp': 'HDR', 't': f'{GLYPH[i]} {roman(n)}. {NAMES[i]}'})
+    E.append({'sp': 'HDR', 't': f'{roman(n)}. {NAMES[i]}'})
     for k, t in h: E.append({'st': f'{n}' if k == 0 else f'{n}.{k}', 't': fix(t)})
     nm, jd, lines = C[i]
-    Z.append({'sp': 'HDR', 't': f'{GLYPH[i]} 第{cnum(n)}卦 {nm}'})
-    Z.append({'st': f'{n}', 't': jd})
+    Z.append({'sp': 'HDR', 't': f'第{cnum(n)}卦 {nm}'})
+    Z.append({'st': f'{n}', 't': fig_block(i, True) + jd})
     for k, l in enumerate(lines, 1): Z.append({'st': f'{n}.{k}', 't': l})
 PATCH = [('11.6', ' here, there appears that of Kwei Mei, the 54th in order', ''),
          ('24', ' From line 4 the danger is imminent. The couch has been', ''), ('51', 'hundred 11,', 'hundred li,')]
@@ -205,6 +232,13 @@ for e in E:
     e['t'] = re.sub(r'\s?THE \S{1,3} KING\. TEXT\.', '', e['t'])
     e['t'] = re.sub(r'\s[iTI]\d{2}(?=\s|$)', '', e['t'])
     e['t'] = e['t'].replace('c ivided', 'divided').strip()
+for e2 in E:
+    pass
+FIGS = True
+_hdr = -1
+for e2 in E:
+    if e2.get('sp') == 'HDR': _hdr += 1
+    elif e2.get('st') == str(_hdr + 1): e2['t'] = fig_block(_hdr) + e2['t']
 print('yi-king', write('/home/claude/conf/out/yi-king.js', 'yi-king', E, []))
 print('yi-king-b', write('/home/claude/conf/out/yi-king-b.js', 'yi-king-b', Z, []))
 from ocr import known

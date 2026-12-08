@@ -11,7 +11,7 @@ SCROLLS = {  # id: (Name, port, blurb)
     'crescent': ('Crescent Scroll', 18523, 'offline library of the Near East: Babylon, Persia, Arabia and Scripture'),
     'liberty': ('Liberty Scroll', 18524, 'offline library of American history in its own words'),
 }
-WEB = {'eastern': '/tmp/e20/eastern/eastern-scroll-2.0-web.zip', 'northern': '/tmp/n13/northern/northern-scroll-1.3-web.zip'}
+WEB = {'eastern': '/tmp/e21/eastern/eastern-scroll-2.1-web.zip', 'northern': '/tmp/n13/northern/northern-scroll-1.3-web.zip'}
 
 
 def run(cmd, **kw):
